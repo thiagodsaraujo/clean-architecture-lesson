@@ -21,6 +21,7 @@ public class PessoaEntity {
 
     private String cpfCnpj;
 
+    @Enumerated(EnumType.STRING)
     private EnumTipoPessoa tipo;
 
 }

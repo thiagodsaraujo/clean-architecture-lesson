@@ -2,6 +2,8 @@ package org.ojuara.clean_architecture.core.gateways;
 
 import org.ojuara.clean_architecture.core.entities.Pessoa;
 
+import java.util.List;
+
 public interface PessoaGateway {
 
     /**
@@ -16,6 +18,12 @@ public interface PessoaGateway {
      */
 
     Pessoa create(Pessoa pessoa);
+
+    Pessoa findByCpfCnpj(String cpfCnpj);
+
+    List<Pessoa> obtainAllPessoas();
+
+
 
 
 }

@@ -1,6 +1,7 @@
 package org.ojuara.clean_architecture.core.usecases;
 
 import org.ojuara.clean_architecture.core.entities.Pessoa;
+import org.ojuara.clean_architecture.core.exception.BusinessException;
 import org.ojuara.clean_architecture.core.gateways.PessoaGateway;
 
 public class CreatePessoaUseCaseImpl implements CreatePessoaUseCase{
@@ -20,6 +21,7 @@ public class CreatePessoaUseCaseImpl implements CreatePessoaUseCase{
     private final PessoaGateway pessoaGateway;
 
     public CreatePessoaUseCaseImpl(PessoaGateway pessoaGateway) {
+
         this.pessoaGateway = pessoaGateway;
     }
 
@@ -30,7 +32,15 @@ public class CreatePessoaUseCaseImpl implements CreatePessoaUseCase{
 //        Como trocamos a implementação do gateway, podemos mudar o banco de dados, por exemplo
 //        Sem alterar essa classe de caso de uso, estando protegido.
 //        Só vai criar, não sabe como está sendo salvo
-        return pessoaGateway.create(pessoa);
+        Pessoa pessoaExistente = pessoaGateway.findByCpfCnpj(pessoa.cpfCnpj());
+
+        if (pessoaExistente != null) {
+            throw new BusinessException("Pessoa com CPF/CNPJ já existente: " + pessoa.cpfCnpj());
+        } else {
+            return pessoaGateway.create(pessoa);
+        }
+
+
     }
 
 

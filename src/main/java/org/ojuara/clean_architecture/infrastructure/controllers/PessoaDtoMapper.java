@@ -2,7 +2,9 @@ package org.ojuara.clean_architecture.infrastructure.controllers;
 
 import org.ojuara.clean_architecture.core.entities.Pessoa;
 import org.ojuara.clean_architecture.infrastructure.dtos.PessoaDto;
+import org.springframework.stereotype.Component;
 
+@Component
 public class PessoaDtoMapper {
 
     public PessoaDto toDto(Pessoa pessoa) {
@@ -23,6 +25,8 @@ public class PessoaDtoMapper {
                 pessoaDto.tipo()
         );
     }
+
+
 
 
 }

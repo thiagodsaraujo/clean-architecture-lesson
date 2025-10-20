@@ -2,6 +2,7 @@ package org.ojuara.clean_architecture.core.usecases;
 
 import org.ojuara.clean_architecture.core.entities.Pessoa;
 
+
 public interface CreatePessoaUseCase {
 
     /**
@@ -14,6 +15,8 @@ public interface CreatePessoaUseCase {
      * @return
      */
 
+    // O método execute abaixo define a operação de criação de uma nova pessoa
+    // Vai procurar uma implementação concreta dessa interface para fazer a persistência
     public Pessoa execute(Pessoa pessoa);
 
 }
